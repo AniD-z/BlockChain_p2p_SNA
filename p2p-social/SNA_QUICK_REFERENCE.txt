@@ -1,0 +1,268 @@
+╔════════════════════════════════════════════════════════════════╗
+║          P2P Social - Network Analysis Quick Start            ║
+╚════════════════════════════════════════════════════════════════╝
+
+📊 SOCIAL NETWORK ANALYSIS - NEW FEATURES!
+═══════════════════════════════════════════════════════════════
+
+Three new menu options have been added for network analysis:
+
+  7. 📊 Network Analysis Summary
+  8. 📈 Detailed Node Metrics  
+  9. 💾 Export Network Data
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ QUICK TEST SCENARIO                                            │
+└────────────────────────────────────────────────────────────────┘
+
+1. START THE NETWORK
+   docker-compose up -d
+
+2. CONNECT TO NODES (3 terminals)
+   Terminal 1: docker attach p2p-node1
+   Terminal 2: docker attach p2p-node2
+   Terminal 3: docker attach p2p-node3
+
+3. CONNECT NODES TOGETHER
+   Node1 → [6] → 172.25.0.12  (connect to Node2)
+   Node2 → [6] → 172.25.0.13  (connect to Node3)
+   Node3 → [6] → 172.25.0.11  (connect to Node1)
+
+4. CREATE SOME ACTIVITY
+   Node1 → [1] → "Tech" → "Hello P2P Network!"
+   Node2 → [1] → "News" → "Blockchain is awesome"
+   Node1 → [2] → "Node2" → "Private message test"
+   Node3 → [1] → "Random" → "Third post here"
+
+5. RUN NETWORK ANALYSIS
+   Any Node → [7] → See Summary Statistics
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ OPTION 7: NETWORK ANALYSIS SUMMARY                             │
+└────────────────────────────────────────────────────────────────┘
+
+Shows:
+  • Total nodes and edges in network
+  • Network density (how connected)
+  • Number of communities detected
+  • Average clustering coefficient
+  • Total posts and messages
+  • Top 5 influencers (by PageRank)
+  • Top 5 contributors (by posts)
+  • ASCII network visualization
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ OPTION 8: DETAILED NODE METRICS                                │
+└────────────────────────────────────────────────────────────────┘
+
+For each node, displays:
+  ✓ Degree Centrality     - How many connections
+  ✓ Betweenness          - Bridge importance
+  ✓ Closeness            - Reach efficiency
+  ✓ PageRank             - Overall influence
+  ✓ Posts & Messages     - Activity level
+  ✓ Community ID         - Group membership
+  ✓ Clustering Coef      - Local cohesion
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ OPTION 9: EXPORT NETWORK DATA                                  │
+└────────────────────────────────────────────────────────────────┘
+
+Creates files in ./data/network_analysis/:
+
+  📄 network_metrics.csv
+     └─ Open in Excel, Python pandas, R
+     └─ All metrics in spreadsheet format
+
+  📄 network_graph.graphml
+     └─ Import into Gephi or Cytoscape
+     └─ Professional network visualization
+
+  📄 network_graph.json
+     └─ Use with D3.js for web viz
+     └─ Interactive browser visualizations
+
+  📄 adjacency_matrix.csv
+     └─ Mathematical analysis
+     └─ MATLAB, NetworkX, igraph
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ EXAMPLE OUTPUT - Network Analysis Summary                      │
+└────────────────────────────────────────────────────────────────┘
+
+╔═══════════════════════════════════════════════════════════════╗
+║            SOCIAL NETWORK ANALYSIS SUMMARY                    ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📊 NETWORK TOPOLOGY
+─────────────────────────────────────────────────────────────────
+  Total Nodes:           3
+  Total Edges:           3
+  Network Density:       1.0000
+  Communities Detected:  1
+  Avg Clustering Coef:   1.0000
+
+📈 NETWORK ACTIVITY
+─────────────────────────────────────────────────────────────────
+  Total Posts:           3
+  Total Messages:        1
+  Total Interactions:    4
+
+🌟 TOP INFLUENCERS (by PageRank)
+─────────────────────────────────────────────────────────────────
+  1. Node1           (0.3333)
+  2. Node2           (0.3333)
+  3. Node3           (0.3333)
+
+✍️  TOP CONTRIBUTORS (by Posts)
+─────────────────────────────────────────────────────────────────
+  1. Node1           (2 posts)
+  2. Node2           (1 posts)
+  3. Node3           (1 posts)
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ VISUALIZING THE DATA                                           │
+└────────────────────────────────────────────────────────────────┘
+
+METHOD 1: Gephi (Best for Publication-Quality Graphs)
+  1. Download: https://gephi.org/
+  2. Export data: Menu option [9]
+  3. Open Gephi → File → Open → network_graph.graphml
+  4. Layout: ForceAtlas 2 or Fruchterman Reingold
+  5. Color nodes by: Community or PageRank
+  6. Size nodes by: Degree or Posts
+  7. Export: File → Export → PNG/SVG
+
+METHOD 2: Python NetworkX
+  ```python
+  import networkx as nx
+  import matplotlib.pyplot as plt
+  
+  G = nx.read_graphml('data/network_analysis/network_graph.graphml')
+  pos = nx.spring_layout(G)
+  nx.draw(G, pos, with_labels=True, node_color='lightblue', 
+          node_size=500, font_size=10)
+  plt.savefig('network.png')
+  plt.show()
+  ```
+
+METHOD 3: R igraph
+  ```R
+  library(igraph)
+  
+  g <- read_graph("data/network_analysis/network_graph.graphml", 
+                  format="graphml")
+  plot(g, vertex.color="lightblue", 
+       vertex.size=20, 
+       edge.arrow.size=0.5)
+  ```
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ UNDERSTANDING THE METRICS                                      │
+└────────────────────────────────────────────────────────────────┘
+
+DEGREE CENTRALITY (0.0 to 1.0)
+  • How well-connected a node is
+  • High = Many direct connections
+  • Low = Few connections
+
+BETWEENNESS CENTRALITY (0.0 to 1.0)
+  • How often node is on shortest paths
+  • High = Critical bridge node
+  • Low = Not important for connectivity
+
+CLOSENESS CENTRALITY (0.0 to 1.0)
+  • How quickly node can reach others
+  • High = Efficient information spreader
+  • Low = Far from other nodes
+
+PAGERANK (Sum to 1.0 across all nodes)
+  • Overall importance/influence
+  • High = Connected to important nodes
+  • Even distribution = Equal influence
+
+CLUSTERING COEFFICIENT (0.0 to 1.0)
+  • How interconnected neighbors are
+  • High = Part of tight community
+  • Low = Neighbors don't know each other
+
+NETWORK DENSITY (0.0 to 1.0)
+  • How connected the overall network is
+  • 1.0 = Fully connected (everyone knows everyone)
+  • 0.5 = Moderately connected
+  • <0.3 = Sparse network
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ ADVANCED ANALYSIS EXAMPLES                                     │
+└────────────────────────────────────────────────────────────────┘
+
+1. FIND MOST INFLUENTIAL NODE
+   → Run option [8]
+   → Look for highest PageRank value
+   → This node is the "opinion leader"
+
+2. IDENTIFY NETWORK BOTTLENECKS
+   → Run option [8]
+   → Find highest Betweenness Centrality
+   → Removing this node may fragment network
+
+3. DETECT COMMUNITIES
+   → Run option [7]
+   → Check "Communities Detected"
+   → Multiple communities = network has groups
+
+4. MEASURE NETWORK HEALTH
+   → Run option [7]
+   → Check Network Density
+   → High density = resilient network
+   → Low density = fragile network
+
+5. TRACK ACTIVITY PATTERNS
+   → Run option [7] at different times
+   → Compare "Total Posts" changes
+   → Identify active vs inactive periods
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ EXPORTING FOR ANALYSIS IN OTHER TOOLS                          │
+└────────────────────────────────────────────────────────────────┘
+
+Files are created in Docker container. To copy to host:
+
+  docker cp p2p-node1:/app/data/network_analysis/ ./analysis_output/
+
+Then use with:
+  • Excel: Open network_metrics.csv
+  • Gephi: Import network_graph.graphml
+  • Python: pandas.read_csv('network_metrics.csv')
+  • R: read.csv('network_metrics.csv')
+  • Web: Use network_graph.json with D3.js
+
+
+┌────────────────────────────────────────────────────────────────┐
+│ TIPS & BEST PRACTICES                                          │
+└────────────────────────────────────────────────────────────────┘
+
+✓ Run analysis AFTER creating network activity
+✓ Connect at least 3 nodes for meaningful results
+✓ Create both posts and messages for richer data
+✓ Run analysis periodically to track changes
+✓ Export data for long-term storage
+✓ Compare metrics across different time periods
+✓ Use Gephi for presentations and papers
+✓ Use CSV exports for statistical analysis
+
+
+═══════════════════════════════════════════════════════════════
+
+For detailed documentation, see: NETWORK_ANALYSIS_GUIDE.md
+
+═══════════════════════════════════════════════════════════════

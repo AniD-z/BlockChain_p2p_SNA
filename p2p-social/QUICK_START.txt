@@ -1,0 +1,163 @@
+╔════════════════════════════════════════════════════════════════╗
+║             P2P Social - Quick Reference Card                  ║
+╚════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 1. INSTALLATION (First Time Only)                              │
+└─────────────────────────────────────────────────────────────────┘
+
+  ./setup-docker.sh
+
+  ⚠️  If prompted, log out and back in, then run setup-docker.sh again
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 2. START THE NETWORK                                           │
+└─────────────────────────────────────────────────────────────────┘
+
+  docker-compose up -d
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 3. CONNECT TO NODES                                            │
+└─────────────────────────────────────────────────────────────────┘
+
+  Open 3 separate terminals:
+
+    Terminal 1:  docker attach p2p-node1
+    Terminal 2:  docker attach p2p-node2
+    Terminal 3:  docker attach p2p-node3
+
+  OR use the quick script:
+
+    ./connect-nodes.sh
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 4. NODE IP ADDRESSES (Use these to connect nodes)              │
+└─────────────────────────────────────────────────────────────────┘
+
+    Node 1:  172.25.0.11
+    Node 2:  172.25.0.12
+    Node 3:  172.25.0.13
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 5. CONNECTING NODES TOGETHER                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+  In each node's menu:
+    
+    1. Choose option [6] Connect IP
+    2. Enter IP of another node (e.g., 172.25.0.12)
+    3. Repeat from other nodes to create mesh network
+
+  Example:
+    Node 1 → Connect to 172.25.0.12 (Node 2)
+    Node 2 → Connect to 172.25.0.13 (Node 3)
+    Now all 3 nodes are connected!
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 6. TESTING THE NETWORK                                         │
+└─────────────────────────────────────────────────────────────────┘
+
+  On Node 1:
+    [1] Create Post
+        Topic: Hello
+        Message: Testing P2P network!
+  
+  On Node 2:
+    [4] Read Posts  ← Should see Node 1's post!
+  
+  On Any Node:
+    [5] List Peers  ← See all connected nodes
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 7. USEFUL COMMANDS                                             │
+└─────────────────────────────────────────────────────────────────┘
+
+  View running nodes:       docker-compose ps
+  Stop all nodes:           docker-compose down
+  Restart nodes:            docker-compose restart
+  View logs:                docker-compose logs -f
+  
+  Stop specific node:       docker-compose stop node1
+  Start specific node:      docker-compose start node1
+  
+  Execute command in node:  docker exec -it p2p-node1 /bin/bash
+  Check node IP:            docker exec p2p-node1 hostname -I
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 8. DETACHING FROM NODE (Keep it running)                       │
+└─────────────────────────────────────────────────────────────────┘
+
+  Press:  Ctrl+P  then  Ctrl+Q
+  
+  ❌ DON'T use Ctrl+C (this stops the node!)
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 9. MENU OPTIONS                                                │
+└─────────────────────────────────────────────────────────────────┘
+
+  1. Create Post            → Publish to blockchain
+  2. Create Private Message → Send encrypted message
+  3. Read Messages          → View private messages
+  4. Read Posts             → View all posts
+  5. List Peers             → Show connected nodes
+  6. Connect IP             → Add a new peer
+  7. Exit                   → Stop the node
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 10. TROUBLESHOOTING                                            │
+└─────────────────────────────────────────────────────────────────┘
+
+  Problem: Can't connect nodes
+  Solution: Ensure nodes are running: docker-compose ps
+           Use internal IPs: 172.25.0.11, .12, .13
+
+  Problem: Permission denied
+  Solution: sudo usermod -aG docker $USER
+           Then log out and back in
+
+  Problem: Port already in use
+  Solution: docker-compose down
+           sudo lsof -i :5687 | grep LISTEN
+           sudo kill -9 <PID>
+
+  Problem: Container won't start
+  Solution: docker-compose logs node1
+           Check for errors in output
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 11. CLEAN UP                                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+  Stop & remove containers:     docker-compose down
+  Remove data (⚠️  deletes all):  rm -rf node*-data/
+  Remove Docker image:          docker rmi p2p-social_node1
+
+
+┌─────────────────────────────────────────────────────────────────┐
+│ 12. NETWORK TOPOLOGY                                           │
+└─────────────────────────────────────────────────────────────────┘
+
+     ┌─────────────┐      ┌─────────────┐      ┌─────────────┐
+     │   Node 1    │◄────►│   Node 2    │◄────►│   Node 3    │
+     │ 172.25.0.11 │      │ 172.25.0.12 │      │ 172.25.0.13 │
+     └─────────────┘      └─────────────┘      └─────────────┘
+           ▲                                           ▲
+           └───────────────────────────────────────────┘
+                   P2P Mesh Network
+
+
+═══════════════════════════════════════════════════════════════════
+
+📖 For detailed instructions, see: DOCKER_SETUP.md
+
+═══════════════════════════════════════════════════════════════════

@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  node1:
+    build: .
+    container_name: p2p-node1
+    hostname: node1
+    networks:
+      p2p-network:
+        ipv4_address: 172.25.0.11
+    volumes:
+      - ./node1-data:/app/data
+    stdin_open: true
+    tty: true
+    environment:
+      - NODE_NAME=Node1
+    ports:
+      - "5687:5687"
+
+  node2:
+    build: .
+    container_name: p2p-node2
+    hostname: node2
+    networks:
+      p2p-network:
+        ipv4_address: 172.25.0.12
+    volumes:
+      - ./node2-data:/app/data
+    stdin_open: true
+    tty: true
+    environment:
+      - NODE_NAME=Node2
+    ports:
+      - "5688:5687"
+
+  node3:
+    build: .
+    container_name: p2p-node3
+    hostname: node3
+    networks:
+      p2p-network:
+        ipv4_address: 172.25.0.13
+    volumes:
+      - ./node3-data:/app/data
+    stdin_open: true
+    tty: true
+    environment:
+      - NODE_NAME=Node3
+    ports:
+      - "5689:5687"
+
+networks:
+  p2p-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.25.0.0/16
